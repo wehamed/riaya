@@ -80,12 +80,12 @@ admin@mosques-care.sa / password  (مدير عام)
 
 ---
 
-## النشر على Render.com
+## النشر على Cloud
 
 1. ربط المستودع على GitLab
 2. إنشاء **Web Service** مع Dockerfile
 3. تعيين متغيرات البيئة: `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSL=true`
-4. الشهادة المجمّعة `database/aiven-ca.crt` للمصادقة SSL مع Aiven
+4. الشهادة المجمّعة `database/aiven-ca.crt` للمصادقة SSL مع مستضيف قاعدة البيانات ، في حال كان السيرفر لا يدعم MySQL
 
 ---
 
