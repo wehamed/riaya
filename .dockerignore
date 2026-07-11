@@ -22,3 +22,4 @@ test.jpg
 test_upload.php
 test_cookies.txt
 storage/logs/*.log
+mysql-data

@@ -1,8 +1,7 @@
 services:
-
   app:
     build:
-      context: ./backend
+      context: .
       dockerfile: Dockerfile
     ports:
       - "8000:80"
@@ -17,12 +16,11 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       SESSION_DRIVER: file
       CACHE_STORE: file
-      QUEUE_CONNECTION: sync
     depends_on:
       mysql:
         condition: service_healthy
     volumes:
-      - ./backend/storage:/var/www/html/storage
+      - ./storage:/var/www/html/storage
     restart: unless-stopped
 
   mysql:
