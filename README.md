@@ -22,7 +22,7 @@
 ## البنية التقنية
 
 ```
-PHP 8.3 · Laravel 13 · MySQL 8 · Blade (RTL) · Docker
+PHP 8.3 · Laravel 11 · MySQL 8 · Blade (RTL) · Docker
 ```
 
 | الطبقة | التقنية |
