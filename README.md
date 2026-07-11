@@ -153,12 +153,11 @@ php artisan migrate:fresh --seed
 php artisan serve --port=8000
 ```
 
-### النشر على Cloud
+### النشر على بيئة إنتاجية
 
-1. ربط المستودع على GitLab
-2. إنشاء **Web Service** مع Dockerfile
-3. تعيين متغيرات البيئة: `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSL=true`
-4. الشهادة المجمّعة `database/aiven-ca.crt` للمصادقة SSL مع مستضيف قاعدة البيانات، في حال كان السيرفر لا يدعم MySQL
+1. ربط المستودع على منصة النشر
+2. إعداد Dockerfile أو تعريف الخدمات
+3. تعيين متغيرات البيئة: `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
 
 للنشر التفصيلي، راجع [DEPLOYMENT.md](DEPLOYMENT.md).
 
@@ -172,7 +171,7 @@ php artisan serve --port=8000
 | **تخزين خاص** | جميع المرفقات في `storage/app/private/` — تقديم عبر مسار مصادق فقط |
 | **تتبع شامل** | `AuditLogService` يسجّل كل تعديل مع القيم القديمة والجديدة |
 | **بدون symlink** | لا يوجد `public/storage` — الملفات لا تُقدَّم مباشرة |
-| **جاهز للإنتاج** | HTTPS إجباري، TrustProxies لـ AWS/Render، شهادة SSL مدمجة |
+| **جاهز للإنتاج** | HTTPS إجباري، TrustProxies لـ Reverse Proxy، دعم SSL اختياري |
 | **بيانات تجريبية** | Seeders تلقائية عند فارغة القاعدة فقط (تتخطى عندوجود بيانات) |
 
 ---

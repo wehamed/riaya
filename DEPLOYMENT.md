@@ -87,36 +87,37 @@ php artisan serve --port=8000
 
 ---
 
-## 3. النشر على Render.com
+## 3. النشر على بيئة سحابية
 
-### الخطوات
+### الخطوات العامة
 
-1. **ربط المستودع** على GitLab
-2. **إنشاء Web Service** مع إعدادات Docker:
-   - **Environment**: Docker
-   - **Dockerfile Path**: `./backend/Dockerfile`
-   - **Port**: `80`
+1. **ربط المستودع** على منصة النشر
+2. **تعريف الخدمات** باستخدام Dockerfile أو بناء مخصص
 3. **تعيين متغيرات البيئة**:
 
-| المتغير | القيمة |
-|---------|--------|
+| المتغير | الوصف |
+|---------|-------|
 | `APP_ENV` | `production` |
 | `APP_DEBUG` | `false` |
-| `APP_URL` | `https://your-app.onrender.com` |
-| `APP_KEY` | `base64:...` (يُولَّد تلقائياً) |
+| `APP_URL` | رابط الموقع النهائي |
 | `DB_CONNECTION` | `mysql` |
-| `DB_HOST` | `mysql-aiven-host.aivencloud.com` |
-| `DB_PORT` | `26379` |
-| `DB_DATABASE` | `masajed_db` |
-| `DB_USERNAME` | `avnadmin` |
-| `DB_PASSWORD` | `your-password` |
-| `DB_SSL` | `true` |
+| `DB_HOST` | خادم قاعدة البيانات |
+| `DB_PORT` | بورت قاعدة البيانات |
+| `DB_DATABASE` | اسم القاعدة |
+| `DB_USERNAME` | مستخدم القاعدة |
+| `DB_PASSWORD` | كلمة مرور القاعدة |
+| `DB_SSL` | `true` إذا كان الخادم يدعم SSL |
 | `SESSION_DRIVER` | `file` |
 | `CACHE_STORE` | `file` |
 
-### شهادة SSL (Aiven)
+### دعم SSL
 
-الشهادة المجمّعة `database/aiven-ca.crt` موجودة في المستودع ومُنسّخة تلقائياً في Docker image. لا حاجة لإعداد يدوي.
+إذا كان خادم قاعدة البيانات يدعم SSL (مثل大部分 السحابيين)، ضع شهادة CA في `database/` وعيّن:
+
+```
+DB_SSL=true
+DB_SSL_CA=database/your-certificate.crt
+```
 
 ---
 
@@ -247,7 +248,7 @@ php artisan db:seed
 | `Port 3307 already allocated` | أوقف الحاويات القديمة: `docker compose down` |
 | `CSRF token mismatch` | تأكد من `APP_URL` في `.env` |
 | `View not found` | امسح التخزين المؤقت: `docker exec app php artisan view:clear` |
-| `SQLSTATE[HY000]` مع SSL | تأكد من `DB_SSL=true` ووجود شهادة Aiven |
+| `SQLSTATE[HY000]` مع SSL | تأكد من `DB_SSL=true` وصحة مسار الشهادة |
 | صفحات فارغة | تحقق من `docker logs app` |
 
 ---
