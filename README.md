@@ -57,7 +57,7 @@
           │
 ┌─────────▼───────────────────────────┐
 │           MySQL 8.0                 │
-│  (21 ترحيل · 11 مُرحّل بيانات)     │
+│  (21 ترحيل · 12 مُرحّل بيانات)     │
 │                                     │
 │  ┌──────────┐  ┌──────────────┐     │
 │  │  Tables  │  │  audit_logs  │     │
@@ -153,7 +153,14 @@ php artisan migrate:fresh --seed
 php artisan serve --port=8000
 ```
 
-للنشر على خادم حقيقي، راجع [DEPLOYMENT.md](DEPLOYMENT.md).
+### النشر على Cloud
+
+1. ربط المستودع على GitLab
+2. إنشاء **Web Service** مع Dockerfile
+3. تعيين متغيرات البيئة: `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSL=true`
+4. الشهادة المجمّعة `database/aiven-ca.crt` للمصادقة SSL مع مستضيف قاعدة البيانات، في حال كان السيرفر لا يدعم MySQL
+
+للنشر التفصيلي، راجع [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ---
 
