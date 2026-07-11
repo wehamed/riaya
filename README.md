@@ -19,6 +19,20 @@
 
 ---
 
+## التقنيات المستخدمة
+
+| الطبقة | التقنية |
+|--------|---------|
+| **الخادم** | PHP 8.3 · Laravel 13 · Composer 2.x |
+| **قاعدة البيانات** | MySQL 8.0 · Eloquent ORM · 21 ترحيل |
+| **الواجهة** | Blade Templates · RTL عربي · Tajawal + JetBrains Mono · CSS مخصص |
+| **المصادقة** | Laravel Auth · Middleware صلاحيات فردية |
+| **التخزين** | ملفات خاصة (storage/private) · بدون symlink عام |
+| **الحاويات** | Docker · PHP-FPM · Nginx · Docker Compose |
+| **التخطيط** | MySQL 8.0 · 16 نموذج · 12 مُرحّل بيانات تجريبية |
+
+---
+
 ## البنية المعمارية
 
 ```
