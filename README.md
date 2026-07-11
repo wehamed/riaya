@@ -1,37 +1,42 @@
-# نظام رعاية — Masajed Care System
+# نظام رعاية
 
-نظام متكامل لإدارة وتشغيل أعمال العناية بالمساجد. ويب أبلكيشن مبني على Laravel، واجهة عربية RTL، صلاحيات متعددة الأدوار، وسجل عمليات شامل.
+نظام متكامل لإدارة وتشغيل أعمال العناية بالمساجد. ويب أبلكيشن مبني على Laravel، واجهة عربية من اليمين لليسار، صلاحيات متعددة الأدوار، وسجل عمليات شامل.
 
 ---
 
-## Architecture
+## البنية المعمارية
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                       Blade Views (RTL)                       │
-│              mosques · reports · visits · projects ·           │
-│           expenses · files · governance · users · audit        │
+│                    واجهات العرض (Blade)                       │
+│              المساجد · البلاغات · الزيارات · المشاريع ·       │
+│           المصروفات · الملفات · الحوكمة · المستخدمون · سجل     │
 ├──────────────────────────────────────────────────────────────┤
-│                     Routes (web.php)                          │
-│         Per-action permission middleware on every route        │
-│        permission:mosques.view · permission:mosques.create    │
+│                    مسارات التنقل (routes/web.php)              │
+│     برمجة وسيطة للصلاحية على كل مسار في النظام بالكامل        │
+│        mosques.view · mosques.create · mosques.edit            │
 ├──────────────┬───────────────┬───────────────┬───────────────┤
-│   Auth       │  Permission   │  AuditLog     │  WordPress    │
-│  Middleware  │  Middleware    │  Service      │  Sync Service │
+│  برمجة       │  برمجة        │  خدمة         │  خدمة         │
+│  وسيطة      │  وسيطة       │  سجل العمليات │  مزامنة       │
+│  المصادقة    │  الصلاحيات   │  (AuditLog-   │  ووردبريس     │
+│  (auth)      │  (Check-      │  Service)     │ (WordPress-   │
+│              │  Permission)  │               │  SyncService) │
 ├──────────────┴───────────────┴───────────────┴───────────────┤
-│                     Controllers (14)                          │
-│  Auth · Dashboard · Mosque · Report · Visit · Project ·       │
-│  Expense · FilesReport · Governance · User · Role ·           │
-│  AuditLog · Setting                                           │
+│                    المتحكمات (14 ملف)                         │
+│  AuthController · DashboardController · MosqueController ·    │
+│  ReportController · VisitController · ProjectController ·     │
+│  ExpenseController · FilesReportController ·                  │
+│  GovernanceController · UserController · RoleController ·     │
+│  AuditLogController · SettingController                       │
 ├──────────────────────────────────────────────────────────────┤
-│                      Eloquent Models (16)                     │
+│                    النماذج (16 ملف)                           │
 │  User · Role · Permission · Region · Mosque ·                 │
 │  MosqueAttachment · MaintenanceReport ·                       │
 │  MaintenanceReportAttachment · FieldVisit · VisitPhoto ·      │
 │  Project · Expense · FilesReport · GovernanceRecord ·         │
 │  Setting · AuditLog                                           │
 ├──────────────────────────────────────────────────────────────┤
-│                    MySQL (21 migrations)                      │
+│                    قاعدة البيانات (21 ترحيل)                   │
 │  roles · permissions · role_permissions · regions · users ·   │
 │  mosques · mosque_attachments · maintenance_reports ·         │
 │  maintenance_report_attachments · field_visits ·              │
@@ -39,234 +44,234 @@
 │  files_reports · governance_records · settings ·              │
 │  audit_logs · sessions · cache · jobs                         │
 ├──────────────────────────────────────────────────────────────┤
-│                  Private File Storage                         │
-│            storage/app/private/ (no public symlink)           │
-│         Served via authenticated /files/download/ route       │
+│                    التخزين الخاص للملفات                       │
+│            storage/app/private/ (بدون رابط رمزي عام)           │
+│      يتم التقديم عبر مسار مصادق فقط /files/download/          │
 └──────────────────────────────────────────────────────────────┘
 ```
 
-### Key Design Decisions
+### قرارات التصميم الرئيسية
 
-- **Per-action RBAC**: Every route has its own permission middleware (`view`, `create`, `edit`, `delete`, `approve`, `publish`) — not grouped by module
-- **Private storage**: All uploaded files (images, PDFs, attachments) stored in `storage/app/private/` with no public symlink. Files served only through an authenticated route
-- **Audit logging**: Every write operation (create/update/delete/status change) is automatically logged via `AuditLogService` with user, action, module, old/new values
-- **WordPress sync stub**: `WordPressSyncService` fires on publish events, ready to POST to a configured `WORDPRESS_SYNC_URL`
+- **صلاحيات فردية لكل مسار**: كل مسار له برمجة وسيطة خاصة به (`عرض`، `إنشاء`، `تعديل`، `حذف`، `اعتماد`، `نشر`) — لا توجد مجموعات مسارات مشتركة
+- **تخزين خاص**: جميع الملفات المرفوعة (صور، ملفات PDF، مرفقات) محفوظة في `storage/app/private/` بدون رابط رمزي عام. يتم تقديم الملفات فقط عبر مسار مصادق
+- **سجل العمليات**: كل عملية كتابة (إضافة/تعديل/حذف/تغيير حالة) تُسجَّل تلقائياً عبر `AuditLogService` مع المستخدم والإجراء والوحدة والقيم القديمة/الجديدة
+- **مزامنة ووردبريس**: `WordPressSyncService` يُفعَّل عند أحداث النشر، جاهز للإرسال إلى `WORDPRESS_SYNC_URL` المُعرَّف في ملف `.env`
 
 ---
 
-## Project Structure
+## هيكل المشروع
 
 ```
 backend/
 ├── app/
 │   ├── Http/
-│   │   ├── Controllers/          # 14 controllers
-│   │   │   ├── AuthController.php
-│   │   │   ├── DashboardController.php
-│   │   │   ├── MosqueController.php
-│   │   │   ├── ReportController.php
-│   │   │   ├── VisitController.php
-│   │   │   ├── ProjectController.php
-│   │   │   ├── ExpenseController.php
-│   │   │   ├── FilesReportController.php
-│   │   │   ├── GovernanceController.php
-│   │   │   ├── UserController.php
-│   │   │   ├── RoleController.php
-│   │   │   ├── AuditLogController.php
-│   │   │   └── SettingController.php
+│   │   ├── Controllers/          # 14 ملف تحكم
+│   │   │   ├── AuthController.php           # المصادقة
+│   │   │   ├── DashboardController.php      # لوحة المؤشرات
+│   │   │   ├── MosqueController.php         # إدارة المساجد
+│   │   │   ├── ReportController.php         # البلاغات والصيانة
+│   │   │   ├── VisitController.php          # الزيارات الميدانية
+│   │   │   ├── ProjectController.php        # المشاريع والمبادرات
+│   │   │   ├── ExpenseController.php        # التكاليف والمصروفات
+│   │   │   ├── FilesReportController.php    # الملفات والتقارير
+│   │   │   ├── GovernanceController.php     # الحوكمة والإفصاح
+│   │   │   ├── UserController.php           # إدارة المستخدمين
+│   │   │   ├── RoleController.php           # الأدوار والصلاحيات
+│   │   │   ├── AuditLogController.php       # سجل العمليات
+│   │   │   └── SettingController.php        # الإعدادات
 │   │   └── Middleware/
-│   │       └── CheckPermission.php
-│   ├── Models/                   # 16 Eloquent models
+│   │       └── CheckPermission.php          # التحقق من الصلاحية
+│   ├── Models/                   # 16 نموذج Eloquent
 │   └── Services/
-│       ├── AuditLogService.php
-│       └── WordPressSyncService.php
-├── config/
+│       ├── AuditLogService.php               # خدمة سجل العمليات
+│       └── WordPressSyncService.php          # خدمة مزامنة ووردبريس
+├── config/                        # ملفات الإعدادات
 ├── database/
-│   ├── migrations/               # 21 migrations
-│   └── seeders/                  # 11 seeders
-│       ├── DatabaseSeeder.php
-│       ├── RegionSeeder.php
-│       ├── RoleSeeder.php
-│       ├── UserSeeder.php
-│       ├── PermissionSeeder.php
-│       ├── MosqueSeeder.php
-│       ├── ProjectSeeder.php
-│       ├── MaintenanceReportSeeder.php
-│       ├── FieldVisitSeeder.php
-│       ├── GovernanceSeeder.php
-│       └── FilesReportSeeder.php
-├── resources/views/              # 40+ Blade views
-│   ├── layouts/app.blade.php     # Main layout (sidebar + topbar)
-│   ├── auth/login.blade.php
-│   ├── dashboard.blade.php
-│   ├── mosques/                  # index, create, edit, show
-│   ├── reports/                  # index, create, edit, show
-│   ├── visits/                   # index, create, edit, show
-│   ├── projects/                 # index, create, edit, show
-│   ├── expenses/                 # index, create
-│   ├── files/                    # index, create
-│   ├── governance/               # index, create, edit, show
-│   ├── users/                    # index, create, edit, roles
-│   ├── audit/index.blade.php
-│   └── settings/index.blade.php
-├── routes/web.php                # All routes with per-action middleware
-├── storage/app/private/          # Uploaded files (no public access)
-├── .env.production               # Production environment template
-├── DEPLOYMENT.md                 # Setup & deployment guide
-└── DEVIATIONS.md                 # Spec deviations documentation
+│   ├── migrations/                # 21 ملف ترحيل
+│   └── seeders/                   # 11 ملف بيانات تجريبية
+│       ├── DatabaseSeeder.php                # المُرحّل الرئيسي
+│       ├── RegionSeeder.php                  # المناطق
+│       ├── RoleSeeder.php                    # الأدوار
+│       ├── UserSeeder.php                    # المستخدمون
+│       ├── PermissionSeeder.php              # الصلاحيات + المصفوفة
+│       ├── MosqueSeeder.php                  # المساجد
+│       ├── ProjectSeeder.php                 # المشاريع + المصروفات
+│       ├── MaintenanceReportSeeder.php       # بلاغات الصيانة
+│       ├── FieldVisitSeeder.php              # الزيارات الميدانية
+│       ├── GovernanceSeeder.php              # سجلات الحوكمة
+│       └── FilesReportSeeder.php             # الملفات والتقارير
+├── resources/views/               # أكثر من 40 واجهة عرض Blade
+│   ├── layouts/app.blade.php                 # التخطيط الرئيسي (شريط جانبي + شريط علوي)
+│   ├── auth/login.blade.php                  # صفحة تسجيل الدخول
+│   ├── dashboard.blade.php                   # لوحة المؤشرات
+│   ├── mosques/                              # المساجد: قائمة، إنشاء، تعديل، عرض
+│   ├── reports/                              # البلاغات: قائمة، إنشاء، تعديل، عرض
+│   ├── visits/                               # الزيارات: قائمة، إنشاء، تعديل، عرض
+│   ├── projects/                             # المشاريع: قائمة، إنشاء، تعديل، عرض
+│   ├── expenses/                             # المصروفات: قائمة، إنشاء
+│   ├── files/                                # الملفات: قائمة، إنشاء
+│   ├── governance/                           # الحوكمة: قائمة، إنشاء، تعديل، عرض
+│   ├── users/                                # المستخدمون: قائمة، إنشاء، تعديل، الأدوار
+│   ├── audit/index.blade.php                 # سجل العمليات
+│   └── settings/index.blade.php              # الإعدادات
+├── routes/web.php                 # جميع المسارات مع برمجة وسيطة للصلاحيات
+├── storage/app/private/           # الملفات المرفوعة (بدون وصول عام)
+├── .env.production                # قالب بيئة الإنتاج
+├── DEPLOYMENT.md                  # دليل التثبيت والنشر
+└── DEVIATIONS.md                  # توثيق الانحرافات عن المواصفات
 ```
 
 ---
 
-## Endpoints
+## نقاط الوصول
 
-All endpoints require authentication (`auth` middleware) unless noted. Each endpoint has its own permission middleware.
+جميع نقاط الوصول تتطلب مصادقة (برمجة وسيطة `auth`) ما لم يُذكر خلاف ذلك. كل نقطة لها برمجة وسيطة صلاحية خاصة بها.
 
-### Authentication
+### المصادقة
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/login` | — | Login page |
-| POST | `/login` | — | Process login |
-| POST | `/logout` | — | Logout |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/login` | — | صفحة تسجيل الدخول |
+| إرسال | `/login` | — | معالجة تسجيل الدخول |
+| إرسال | `/logout` | — | تسجيل الخروج |
 
-### Dashboard
+### لوحة المؤشرات
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/dashboard` | — | Dashboard (auth required) |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/dashboard` | — | لوحة المؤشرات (تتطلب مصادقة) |
 
-### Mosques
+### إدارة المساجد
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/mosques` | `mosques.view` | List mosques (search, filter by city/status, paginate) |
-| GET | `/mosques/create` | `mosques.create` | Create form |
-| POST | `/mosques` | `mosques.create` | Store mosque |
-| GET | `/mosques/{id}` | `mosques.view` | Show mosque detail (4 tabs) |
-| GET | `/mosques/{id}/edit` | `mosques.edit` | Edit form |
-| PUT | `/mosques/{id}` | `mosques.edit` | Update mosque |
-| DELETE | `/mosques/{id}` | `mosques.delete` | Delete mosque |
-| POST | `/mosques/{id}/attachments` | `mosques.edit` | Upload attachment |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/mosques` | mosques.view | قائمة المساجد (بحث + فلترة حسب المدينة/الحالة + ترقيم) |
+| الحصول على | `/mosques/create` | mosques.create | نموذج الإنشاء |
+| إرسال | `/mosques` | mosques.create | حفظ المسجد |
+| الحصول على | `/mosques/{id}` | mosques.view | عرض الملف التفصيلي (4 تبويبات) |
+| الحصول على | `/mosques/{id}/edit` | mosques.edit | نموذج التعديل |
+| تحديث | `/mosques/{id}` | mosques.edit | تحديث المسجد |
+| حذف | `/mosques/{id}` | mosques.delete | حذف المسجد |
+| إرسال | `/mosques/{id}/attachments` | mosques.edit | رفع مرفق |
 
-### Maintenance Reports
+### البلاغات والصيانة
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/reports` | `reports.view` | List reports (filter by status/mosque) |
-| GET | `/reports/create` | `reports.create` | Create form |
-| POST | `/reports` | `reports.create` | Store report |
-| GET | `/reports/{id}` | `reports.view` | Show report detail |
-| GET | `/reports/{id}/edit` | `reports.edit` | Edit form |
-| PUT | `/reports/{id}` | `reports.edit` | Update report |
-| DELETE | `/reports/{id}` | `reports.delete` | Delete report |
-| POST | `/reports/{id}/approve` | `reports.approve` | Approve report |
-| POST | `/reports/{id}/reject` | `reports.approve` | Reject report |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/reports` | reports.view | قائمة البلاغات (فلترة حسب الحالة/المسجد) |
+| الحصول على | `/reports/create` | reports.create | نموذج الإنشاء |
+| إرسال | `/reports` | reports.create | حفظ البلاغ |
+| الحصول على | `/reports/{id}` | reports.view | عرض تفاصيل البلاغ |
+| الحصول على | `/reports/{id}/edit` | reports.edit | نموذج التعديل |
+| تحديث | `/reports/{id}` | reports.edit | تحديث البلاغ |
+| حذف | `/reports/{id}` | reports.delete | حذف البلاغ |
+| إرسال | `/reports/{id}/approve` | reports.approve | اعتماد البلاغ |
+| إرسال | `/reports/{id}/reject` | reports.approve | رفض البلاغ |
 
-### Field Visits
+### الزيارات الميدانية
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/visits` | `visits.view` | List visits (filter by status/mosque) |
-| GET | `/visits/create` | `visits.create` | Create form |
-| POST | `/visits` | `visits.create` | Store visit |
-| GET | `/visits/{id}` | `visits.view` | Show visit detail (before/after photos) |
-| GET | `/visits/{id}/edit` | `visits.edit` | Edit form |
-| PUT | `/visits/{id}` | `visits.edit` | Update visit |
-| DELETE | `/visits/{id}` | `visits.delete` | Delete visit |
-| POST | `/visits/{id}/photos` | `visits.edit` | Upload before/after photos |
-| DELETE | `/visit-photos/{id}` | `visits.delete` | Delete visit photo |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/visits` | visits.view | قائمة الزيارات (فلترة حسب الحالة/المسجد) |
+| الحصول على | `/visits/create` | visits.create | نموذج الإنشاء |
+| إرسال | `/visits` | visits.create | حفظ الزيارة |
+| الحصول على | `/visits/{id}` | visits.view | عرض تفاصيل الزيارة (صور قبل/بعد) |
+| الحصول على | `/visits/{id}/edit` | visits.edit | نموذج التعديل |
+| تحديث | `/visits/{id}` | visits.edit | تحديث الزيارة |
+| حذف | `/visits/{id}` | visits.delete | حذف الزيارة |
+| إرسال | `/visits/{id}/photos` | visits.edit | رفع صور قبل/بعد |
+| حذف | `/visit-photos/{id}` | visits.delete | حذف صورة زيارة |
 
-### Projects
+### المشاريع والمبادرات
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/projects` | `projects.view` | List projects (filter by category/status/date) |
-| GET | `/projects/create` | `projects.create` | Create form |
-| POST | `/projects` | `projects.create` | Store project (multi-mosque) |
-| GET | `/projects/{id}` | `projects.view` | Show project + expenses tab |
-| GET | `/projects/{id}/edit` | `projects.edit` | Edit form |
-| PUT | `/projects/{id}` | `projects.edit` | Update project |
-| DELETE | `/projects/{id}` | `projects.delete` | Delete project |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/projects` | projects.view | قائمة المشاريع (فلترة حسب التصنيف/الحالة/التاريخ) |
+| الحصول على | `/projects/create` | projects.create | نموذج الإنشاء |
+| إرسال | `/projects` | projects.create | حفظ المشروع (ربط بمسجد أو أكثر) |
+| الحصول على | `/projects/{id}` | projects.view | عرض المشروع + تبويب المصروفات |
+| الحصول على | `/projects/{id}/edit` | projects.edit | نموذج التعديل |
+| تحديث | `/projects/{id}` | projects.edit | تحديث المشروع |
+| حذف | `/projects/{id}` | projects.delete | حذف المشروع |
 
-### Expenses
+### التكاليف والمصروفات
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/expenses` | `expenses.view` | List expenses (filter by project/mosque/date) |
-| GET | `/expenses/create` | `expenses.create` | Create form |
-| POST | `/expenses` | `expenses.create` | Store expense + attachment |
-| DELETE | `/expenses/{id}` | `expenses.delete` | Delete expense |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/expenses` | expenses.view | قائمة المصروفات (فلترة حسب المشروع/المسجد/التاريخ) |
+| الحصول على | `/expenses/create` | expenses.create | نموذج الإنشاء |
+| إرسال | `/expenses` | expenses.create | حفظ المصروف + مرفق |
+| حذف | `/expenses/{id}` | expenses.delete | حذف المصروف |
 
-### Files & Reports
+### الملفات والتقارير
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/files` | `files.view` | List files (filter by type/status) |
-| GET | `/files/create` | `files.create` | Create form |
-| POST | `/files` | `files.create` | Store file + upload |
-| POST | `/files/{id}/approve` | `files.approve` | Approve file |
-| POST | `/files/{id}/reject` | `files.approve` | Reject file |
-| POST | `/files/{id}/publish` | `files.publish` | Publish file (triggers WordPress sync) |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/files` | files.view | قائمة الملفات (فلترة حسب النوع/الحالة) |
+| الحصول على | `/files/create` | files.create | نموذج الإنشاء |
+| إرسال | `/files` | files.create | حفظ الملف + رفع |
+| إرسال | `/files/{id}/approve` | files.approve | اعتماد الملف |
+| إرسال | `/files/{id}/reject` | files.approve | رفض الملف |
+| إرسال | `/files/{id}/publish` | files.publish | نشر الملف (يُفعّل مزامنة ووردبريس) |
 
-### Governance
+### الحوكمة والإفصاح
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/governance` | `governance.view` | List records (filter by type/status) |
-| GET | `/governance/create` | `governance.create` | Create form |
-| POST | `/governance` | `governance.create` | Store record + file |
-| GET | `/governance/{id}` | `governance.view` | Show record detail |
-| GET | `/governance/{id}/edit` | `governance.edit` | Edit form |
-| PUT | `/governance/{id}` | `governance.edit` | Update record |
-| DELETE | `/governance/{id}` | `governance.delete` | Delete record |
-| POST | `/governance/{id}/publish` | `governance.publish` | Publish record (triggers WordPress sync) |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/governance` | governance.view | قائمة السجلات (فلترة حسب النوع/الحالة) |
+| الحصول على | `/governance/create` | governance.create | نموذج الإنشاء |
+| إرسال | `/governance` | governance.create | حفظ السجل + ملف |
+| الحصول على | `/governance/{id}` | governance.view | عرض تفاصيل السجل |
+| الحصول على | `/governance/{id}/edit` | governance.edit | نموذج التعديل |
+| تحديث | `/governance/{id}` | governance.edit | تحديث السجل |
+| حذف | `/governance/{id}` | governance.delete | حذف السجل |
+| إرسال | `/governance/{id}/publish` | governance.publish | نشر السجل (يُفعّل مزامنة ووردبريس) |
 
-### Users & Roles
+### المستخدمون والأدوار
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/users` | `users.view` | List users |
-| GET | `/users/create` | `users.create` | Create form |
-| POST | `/users` | `users.create` | Store user |
-| GET | `/users/{id}` | `users.view` | Show user |
-| GET | `/users/{id}/edit` | `users.edit` | Edit form |
-| PUT | `/users/{id}` | `users.edit` | Update user |
-| DELETE | `/users/{id}` | `users.delete` | Delete user |
-| GET | `/roles` | `users.view` | List roles + permissions matrix |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/users` | users.view | قائمة المستخدمين |
+| الحصول على | `/users/create` | users.create | نموذج الإنشاء |
+| إرسال | `/users` | users.create | حفظ المستخدم |
+| الحصول على | `/users/{id}` | users.view | عرض المستخدم |
+| الحصول على | `/users/{id}/edit` | users.edit | نموذج التعديل |
+| تحديث | `/users/{id}` | users.edit | تحديث المستخدم |
+| حذف | `/users/{id}` | users.delete | حذف المستخدم |
+| الحصول على | `/roles` | users.view | عرض الأدوار + مصفوفة الصلاحيات |
 
-### Audit Log
+### سجل العمليات
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/audit-logs` | `audit.view` | List all audit log entries |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/audit-logs` | audit.view | عرض جميع سجلات العمليات |
 
-### Settings
+### الإعدادات
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/settings` | `settings.view` | Settings page |
-| PUT | `/settings` | `settings.edit` | Update settings |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/settings` | settings.view | صفحة الإعدادات |
+| تحديث | `/settings` | settings.edit | تحديث الإعدادات |
 
-### File Download (Private Storage)
+### تحميل الملفات (التخزين الخاص)
 
-| Method | URI | Permission | Description |
-|--------|-----|------------|-------------|
-| GET | `/files/download/{path}` | — (auth required) | Serve file from private storage |
+| الطريقة | المسار | الصلاحية | الوصف |
+|---------|--------|----------|-------|
+| الحصول على | `/files/download/{path}` | — (مصادقة مطلوبة) | تقديم ملف من التخزين الخاص |
 
 ---
 
-## Roles & Permissions Matrix
+## مصفوفة الأدوار والصلاحيات
 
-| Module | مدير عام (R1) | مدير إداري (R2) | مشرف قطاع (R3) | باحث ميداني (R4) | مطّلع (R5) |
+| الوحدة | مدير عام (R1) | مدير إداري (R2) | مشرف قطاع (R3) | باحث ميداني (R4) | مطّلع (R5) |
 |--------|:---:|:---:|:---:|:---:|:---:|
-| Mosques | view create edit delete | view create edit delete | view edit | view | view |
-| Reports | view create edit delete approve | view create edit approve | view create edit approve | view create | view |
-| Visits | view create edit delete approve | view approve | view create edit approve | view create edit | view |
-| Projects | view create edit delete approve | view create edit approve | view | — | view |
-| Expenses | view create edit delete approve | view create edit approve | view create | — | view |
-| Files | view create edit delete approve publish | view create edit approve publish | view create | — | view |
-| Governance | view create edit delete publish | view create edit publish | — | — | view |
-| Users | view create edit delete | view create edit | — | — | — |
-| Audit | view | view | — | — | — |
-| Settings | view edit | view edit | — | — | — |
+| المساجد | عرض إنشاء تعديل حذف | عرض إنشاء تعديل حذف | عرض تعديل | عرض | عرض |
+| البلاغات | عرض إنشاء تعديل حذف اعتماد | عرض إنشاء تعديل اعتماد | عرض إنشاء تعديل اعتماد | عرض إنشاء | عرض |
+| الزيارات | عرض إنشاء تعديل حذف اعتماد | عرض اعتماد | عرض إنشاء تعديل اعتماد | عرض إنشاء تعديل | عرض |
+| المشاريع | عرض إنشاء تعديل حذف اعتماد | عرض إنشاء تعديل اعتماد | عرض | — | عرض |
+| المصروفات | عرض إنشاء تعديل حذف اعتماد | عرض إنشاء تعديل اعتماد | عرض إنشاء | — | عرض |
+| الملفات | عرض إنشاء تعديل حذف اعتماد نشر | عرض إنشاء تعديل اعتماد نشر | عرض إنشاء | — | عرض |
+| الحوكمة | عرض إنشاء تعديل حذف نشر | عرض إنشاء تعديل نشر | — | — | عرض |
+| المستخدمون | عرض إنشاء تعديل حذف | عرض إنشاء تعديل | — | — | — |
+| سجل العمليات | عرض | عرض | — | — | — |
+| الإعدادات | عرض تعديل | عرض تعديل | — | — | — |
