@@ -11,10 +11,11 @@ class FilesReportSeeder extends Seeder
     public function run(): void
     {
         $admin = User::where('email', 'admin@mosques-care.sa')->first();
+        if (!$admin) return;
 
-        FilesReport::insert([
+        FilesReport::firstOrCreate(
+            ['title' => 'تقرير زيارة مسجد النور'],
             [
-                'title' => 'تقرير زيارة مسجد النور',
                 'type' => 'report',
                 'related_module' => 'visit',
                 'related_id' => 1,
@@ -23,11 +24,12 @@ class FilesReportSeeder extends Seeder
                 'approved_by' => $admin->id,
                 'published_at' => now()->subDays(2),
                 'created_by' => $admin->id,
-                'created_at' => now()->subDays(3),
-                'updated_at' => now()->subDays(2),
-            ],
+            ]
+        );
+
+        FilesReport::firstOrCreate(
+            ['title' => 'ملف صور قبل وبعد مسجد الرحمة'],
             [
-                'title' => 'ملف صور قبل وبعد مسجد الرحمة',
                 'type' => 'file',
                 'related_module' => 'visit',
                 'related_id' => 2,
@@ -36,11 +38,12 @@ class FilesReportSeeder extends Seeder
                 'approved_by' => null,
                 'published_at' => null,
                 'created_by' => $admin->id,
-                'created_at' => now()->subDay(),
-                'updated_at' => now()->subDay(),
-            ],
+            ]
+        );
+
+        FilesReport::firstOrCreate(
+            ['title' => 'تقرير مشاريع الربع الأول 2026'],
             [
-                'title' => 'تقرير مشاريع الربع الأول 2026',
                 'type' => 'report',
                 'related_module' => 'project',
                 'related_id' => 1,
@@ -49,9 +52,7 @@ class FilesReportSeeder extends Seeder
                 'approved_by' => null,
                 'published_at' => null,
                 'created_by' => $admin->id,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-        ]);
+            ]
+        );
     }
 }

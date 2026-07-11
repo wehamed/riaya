@@ -27,11 +27,10 @@ class PermissionSeeder extends Seeder
 
         foreach ($moduleMap as $arabicName => $moduleCode) {
             foreach ($allActions as $action) {
-                Permission::create([
-                    'code' => $moduleCode . '.' . $action,
-                    'module' => $moduleCode,
-                    'action' => $action,
-                ]);
+                Permission::firstOrCreate(
+                    ['code' => $moduleCode . '.' . $action],
+                    ['module' => $moduleCode, 'action' => $action]
+                );
             }
         }
 
@@ -92,7 +91,7 @@ class PermissionSeeder extends Seeder
                 foreach ($actions as $action) {
                     $permission = Permission::where('module', $moduleCode)->where('action', $action)->first();
                     if ($permission) {
-                        $role->permissions()->attach($permission);
+                        $role->permissions()->syncWithoutDetaching([$permission->id]);
                     }
                 }
             }

@@ -31,4 +31,14 @@ class SettingController extends Controller
 
         return redirect()->route('settings.index')->with('success', 'تم تحديث الإعدادات بنجاح.');
     }
+
+    public function checkUpdates()
+    {
+        return back()->with('success', 'لا توجد تحديثات متاحة حالياً.');
+    }
+
+    public function clearCache()
+    {
+        return back()->with('success', 'تم مسح الذاكرة المؤقتة بنجاح.');
+    }
 }

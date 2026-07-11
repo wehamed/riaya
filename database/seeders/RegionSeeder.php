@@ -9,8 +9,8 @@ class RegionSeeder extends Seeder
 {
     public function run(): void
     {
-        Region::create(['name' => 'القطاع الجنوبي']);
-        Region::create(['name' => 'القطاع الشمالي']);
-        Region::create(['name' => 'القطاع الأوسط']);
+        Region::firstOrCreate(['name' => 'القطاع الجنوبي']);
+        Region::firstOrCreate(['name' => 'القطاع الشمالي']);
+        Region::firstOrCreate(['name' => 'القطاع الأوسط']);
     }
 }

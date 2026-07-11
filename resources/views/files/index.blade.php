@@ -30,11 +30,21 @@
                 <td data-label="الوحدة">{{ $file->related_module ?? '—' }}</td>
                 <td data-label="الحالة">
                     @switch($file->status)
-                        @case('draft')<span class="badge badge-neutral">مسودة</span>@break
-                        @case('pending_approval')<span class="badge badge-warning">بانتظار الاعتماد</span>@break
-                        @case('approved')<span class="badge badge-success">معتمد</span>@break
-                        @case('published')<span class="badge badge-info">منشور</span>@break
-                        @case('rejected')<span class="badge badge-danger">مرفوض</span>@break
+                        @case('draft')
+                            <span class="badge badge-neutral">مسودة</span>
+                            @break
+                        @case('pending_approval')
+                            <span class="badge badge-warning">بانتظار الاعتماد</span>
+                            @break
+                        @case('approved')
+                            <span class="badge badge-success">معتمد</span>
+                            @break
+                        @case('published')
+                            <span class="badge badge-info">منشور</span>
+                            @break
+                        @case('rejected')
+                            <span class="badge badge-danger">مرفوض</span>
+                            @break
                     @endswitch
                 </td>
                 <td data-label="أنشأه">{{ $file->creator->name ?? '—' }}</td>

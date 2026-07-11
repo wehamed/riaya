@@ -106,6 +106,8 @@ Route::middleware('auth')->group(function () {
     // ── Settings ──
     Route::middleware('permission:settings.view')->get('settings', [SettingController::class, 'index'])->name('settings.index');
     Route::middleware('permission:settings.edit')->put('settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::middleware('permission:settings.edit')->post('settings/check-updates', [SettingController::class, 'checkUpdates'])->name('settings.checkUpdates');
+    Route::middleware('permission:settings.edit')->post('settings/clear-cache', [SettingController::class, 'clearCache'])->name('settings.clearCache');
 
     // ── Auth-protected file serving (private storage) ──
     Route::get('files/download/{path}', function ($path) {

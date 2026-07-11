@@ -22,10 +22,39 @@
             @forelse($projects as $project)
             <tr>
                 <td data-label="المشروع"><b><a href="{{ route('projects.show', $project) }}" style="color:inherit;text-decoration:none;">{{ $project->title }}</a></b></td>
-                <td data-label="التصنيف">@switch($project->category)@case('renovation')صيانة وترميم@break@case('equipment')تجهيزات@break@case('awareness')برامج توعوية@break@default أخرى@endswitch</td>
+                <td data-label="التصنيف">
+                    @switch($project->category)
+                        @case('renovation')
+                            صيانة وترميم
+                            @break
+                        @case('equipment')
+                            تجهيزات
+                            @break
+                        @case('awareness')
+                            برامج توعوية
+                            @break
+                        @default
+                            أخرى
+                    @endswitch
+                </td>
                 <td data-label="المساجد">{{ $project->mosques->pluck('name')->implode(', ') ?: '—' }}</td>
                 <td data-label="الميزانية" class="mono">{{ $project->budget ? number_format($project->budget, 2) : '—' }}</td>
-                <td data-label="الحالة">@switch($project->status)@case('planned')<span class="badge badge-neutral">مخطط</span>@break@case('ongoing')<span class="badge badge-warning">قيد التنفيذ</span>@break@case('completed')<span class="badge badge-success">منتهي</span>@break@case('cancelled')<span class="badge badge-danger">ملغي</span>@endswitch</td>
+                <td data-label="الحالة">
+                    @switch($project->status)
+                        @case('planned')
+                            <span class="badge badge-neutral">مخطط</span>
+                            @break
+                        @case('ongoing')
+                            <span class="badge badge-warning">قيد التنفيذ</span>
+                            @break
+                        @case('completed')
+                            <span class="badge badge-success">منتهي</span>
+                            @break
+                        @case('cancelled')
+                            <span class="badge badge-danger">ملغي</span>
+                            @break
+                    @endswitch
+                </td>
                 <td data-label="التاريخ" class="mono">{{ $project->start_date?->format('Y-m-d') ?? '—' }}</td>
                 <td>
                     <div class="row-actions">
