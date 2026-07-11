@@ -6,7 +6,7 @@
     <form method="GET" action="{{ route('users.index') }}" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%;">
         <input name="search" placeholder="بحث باسم المستخدم أو البريد..." value="{{ request('search') }}">
         <select name="filter[role_id]"><option value="">كل الأدوار</option>@foreach($roles as $role)<option value="{{ $role->id }}" {{ request('filter.role_id')==$role->id?'selected':'' }}>{{ $role->name }}</option>@endforeach</select>
-        <select name="filter[status]"><option value="">كل الحالات</option><option value="1" {{ request('filter.status')=='1'?'selected':'' }}>نشط</option><option value="0" {{ request('filter.status')=='0'?'selected':'' }}>غير نشط</option></select>
+        <select name="filter[status]"><option value="">كل الحالات</option><option value="active" {{ request('filter.status')=='active'?'selected':'' }}>نشط</option><option value="suspended" {{ request('filter.status')=='suspended'?'selected':'' }}>غير نشط</option></select>
         <button type="submit" class="btn btn-ghost btn-sm">بحث</button>
         @if(auth()->user()->hasPermission('users.create'))
         <a href="{{ route('users.create') }}" class="btn btn-primary" style="margin-right:auto">+ إضافة مستخدم</a>

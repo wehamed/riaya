@@ -24,6 +24,9 @@ class UserController extends Controller
         if ($roleId = $request->input('filter.role_id')) {
             $query->where('role_id', $roleId);
         }
+        if ($status = $request->input('filter.status')) {
+            $query->where('status', $status);
+        }
 
         $users = $query->paginate($request->input('per_page', 15));
         $roles = Role::all();
