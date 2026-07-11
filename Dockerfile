@@ -11,6 +11,7 @@ RUN apt-get update && apt-get install -y \
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY . .
+COPY database/aiven-ca.crt /var/www/html/database/aiven-ca.crt
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 COPY nginx.conf /etc/nginx/sites-available/default
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \

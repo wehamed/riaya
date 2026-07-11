@@ -8,14 +8,17 @@ services:
     environment:
       APP_ENV: local
       APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
       APP_KEY: ${APP_KEY}
       DB_CONNECTION: mysql
+      DB_HOST: mysql
       DB_PORT: 3306
       DB_DATABASE: masajed_db
       DB_USERNAME: root
       DB_PASSWORD: ${DB_PASSWORD}
       SESSION_DRIVER: file
       CACHE_STORE: file
+      DB_SSL: "false"
     depends_on:
       mysql:
         condition: service_healthy
