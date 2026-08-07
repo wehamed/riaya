@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\GovernanceRecord;
 use App\Services\AuditLogService;
+use App\Services\WordPressSyncService;
 use Illuminate\Http\Request;
 
 class GovernanceController extends Controller
@@ -60,6 +61,7 @@ class GovernanceController extends Controller
     public function show(GovernanceRecord $record)
     {
         $record->load('creator');
+
         return view('governance.show', compact('record'));
     }
 
@@ -109,7 +111,7 @@ class GovernanceController extends Controller
 
         AuditLogService::log('publish', 'governance', $record->id, $oldValues, ['status' => 'published']);
 
-        \App\Services\WordPressSyncService::syncGovernance($record);
+        WordPressSyncService::syncGovernance($record);
 
         return redirect()->route('governance.index')->with('success', 'تم نشر سجل الحوكمة.');
     }

@@ -1,18 +1,18 @@
 <?php
 
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\MosqueController;
-use App\Http\Controllers\ReportController;
-use App\Http\Controllers\VisitController;
-use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\FilesReportController;
 use App\Http\Controllers\GovernanceController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\MosqueController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoleController;
-use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\VisitController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('login'));
@@ -111,8 +111,11 @@ Route::middleware('auth')->group(function () {
 
     // ── Auth-protected file serving (private storage) ──
     Route::get('files/download/{path}', function ($path) {
-        $full = storage_path('app/private/' . $path);
-        if (!file_exists($full)) abort(404);
+        $full = storage_path('app/private/'.$path);
+        if (! file_exists($full)) {
+            abort(404);
+        }
+
         return response()->file($full);
     })->where('path', '.*')->name('files.download');
 });

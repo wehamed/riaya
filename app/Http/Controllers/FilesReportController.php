@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\FilesReport;
 use App\Services\AuditLogService;
+use App\Services\WordPressSyncService;
 use Illuminate\Http\Request;
 
 class FilesReportController extends Controller
@@ -65,6 +66,7 @@ class FilesReportController extends Controller
                 'status' => 'pending_approval',
             ]);
             AuditLogService::log('update', 'files', $file->id, $oldValues, ['status' => 'pending_approval']);
+
             return redirect()->route('files.index')->with('success', 'تم إرسال الملف للاعتماد.');
         }
 
@@ -74,6 +76,7 @@ class FilesReportController extends Controller
                 'approved_by' => auth()->id(),
             ]);
             AuditLogService::log('approve', 'files', $file->id, $oldValues, ['status' => 'approved']);
+
             return redirect()->route('files.index')->with('success', 'تم اعتماد التقرير.');
         }
 
@@ -104,7 +107,7 @@ class FilesReportController extends Controller
 
         AuditLogService::log('publish', 'files', $file->id, $oldValues, ['status' => 'published']);
 
-        \App\Services\WordPressSyncService::sync($file);
+        WordPressSyncService::sync($file);
 
         return redirect()->route('files.index')->with('success', 'تم نشر التقرير بنجاح.');
     }

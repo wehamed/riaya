@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Mosque;
-use App\Models\MaintenanceReport;
 use App\Models\FieldVisit;
-use Illuminate\Http\Request;
+use App\Models\MaintenanceReport;
+use App\Models\Mosque;
 
 class DashboardController extends Controller
 {

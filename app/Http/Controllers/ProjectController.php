@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Project;
 use App\Models\Mosque;
+use App\Models\Project;
 use App\Services\AuditLogService;
 use Illuminate\Http\Request;
 
@@ -16,7 +16,7 @@ class ProjectController extends Controller
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhereHas('mosques', fn($mq) => $mq->where('name', 'like', "%{$search}%"));
+                    ->orWhereHas('mosques', fn ($mq) => $mq->where('name', 'like', "%{$search}%"));
             });
         }
         if ($status = $request->input('filter.status')) {
@@ -40,6 +40,7 @@ class ProjectController extends Controller
     public function create()
     {
         $mosques = Mosque::all();
+
         return view('projects.create', compact('mosques'));
     }
 
@@ -73,6 +74,7 @@ class ProjectController extends Controller
     {
         $project->load(['mosques', 'expenses.mosque', 'creator']);
         $totalExpenses = $project->expenses->sum('amount');
+
         return view('projects.show', compact('project', 'totalExpenses'));
     }
 
@@ -80,6 +82,7 @@ class ProjectController extends Controller
     {
         $mosques = Mosque::all();
         $project->load('mosques');
+
         return view('projects.edit', compact('project', 'mosques'));
     }
 

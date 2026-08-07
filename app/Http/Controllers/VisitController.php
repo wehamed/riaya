@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\FieldVisit;
-use App\Models\Mosque;
 use App\Models\MaintenanceReport;
-use App\Models\User;
+use App\Models\Mosque;
+use App\Models\VisitPhoto;
 use App\Services\AuditLogService;
 use Illuminate\Http\Request;
 
@@ -17,8 +17,8 @@ class VisitController extends Controller
 
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
-                $q->whereHas('mosque', fn($mq) => $mq->where('name', 'like', "%{$search}%"))
-                  ->orWhereHas('visitor', fn($vq) => $vq->where('name', 'like', "%{$search}%"));
+                $q->whereHas('mosque', fn ($mq) => $mq->where('name', 'like', "%{$search}%"))
+                    ->orWhereHas('visitor', fn ($vq) => $vq->where('name', 'like', "%{$search}%"));
             });
         }
         if ($purpose = $request->input('filter.purpose')) {
@@ -44,6 +44,7 @@ class VisitController extends Controller
     {
         $mosques = Mosque::all();
         $reports = MaintenanceReport::whereIn('status', ['new', 'under_review', 'approved', 'in_progress'])->get();
+
         return view('visits.create', compact('mosques', 'reports'));
     }
 
@@ -69,6 +70,7 @@ class VisitController extends Controller
     public function show(FieldVisit $visit)
     {
         $visit->load(['mosque', 'visitor', 'relatedReport', 'photos']);
+
         return view('visits.show', compact('visit'));
     }
 
@@ -76,6 +78,7 @@ class VisitController extends Controller
     {
         $mosques = Mosque::all();
         $reports = MaintenanceReport::whereIn('status', ['new', 'under_review', 'approved', 'in_progress'])->get();
+
         return view('visits.edit', compact('visit', 'mosques', 'reports'));
     }
 
@@ -109,7 +112,7 @@ class VisitController extends Controller
         ]);
 
         foreach ($request->file('photos') as $index => $photo) {
-            $path = $photo->store('visits/' . $visit->id . '/' . $validated['photo_type']);
+            $path = $photo->store('visits/'.$visit->id.'/'.$validated['photo_type']);
             $visit->photos()->create([
                 'photo_type' => $validated['photo_type'],
                 'file_path' => $path,
@@ -127,7 +130,7 @@ class VisitController extends Controller
 
     public function destroyPhoto(Request $request, $photoId)
     {
-        $photo = \App\Models\VisitPhoto::findOrFail($photoId);
+        $photo = VisitPhoto::findOrFail($photoId);
         $visit = $photo->visit;
 
         $photo->delete();

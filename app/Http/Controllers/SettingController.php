@@ -11,6 +11,7 @@ class SettingController extends Controller
     public function index()
     {
         $settings = Setting::all()->pluck('setting_value', 'setting_key')->toArray();
+
         return view('settings.index', compact('settings'));
     }
 

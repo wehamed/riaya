@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
-use App\Models\Role;
 use App\Models\Region;
+use App\Models\Role;
+use App\Models\User;
 use App\Services\AuditLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -18,7 +18,7 @@ class UserController extends Controller
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
+                    ->orWhere('email', 'like', "%{$search}%");
             });
         }
         if ($roleId = $request->input('filter.role_id')) {
@@ -39,6 +39,7 @@ class UserController extends Controller
     {
         $roles = Role::all();
         $regions = Region::all();
+
         return view('users.create', compact('roles', 'regions'));
     }
 
@@ -66,6 +67,7 @@ class UserController extends Controller
     {
         $roles = Role::all();
         $regions = Region::all();
+
         return view('users.edit', compact('user', 'roles', 'regions'));
     }
 
@@ -75,7 +77,7 @@ class UserController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:150',
-            'email' => 'required|email|max:150|unique:users,email,' . $user->id,
+            'email' => 'required|email|max:150|unique:users,email,'.$user->id,
             'phone' => 'nullable|string|max:20',
             'password' => 'nullable|string|min:6|confirmed',
             'role_id' => 'required|exists:roles,id',

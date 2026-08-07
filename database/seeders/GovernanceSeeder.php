@@ -11,7 +11,9 @@ class GovernanceSeeder extends Seeder
     public function run(): void
     {
         $admin = User::where('email', 'admin@mosques-care.sa')->first();
-        if (!$admin) return;
+        if (! $admin) {
+            return;
+        }
 
         GovernanceRecord::firstOrCreate(
             ['title' => 'سياسة الشفافية المالية'],

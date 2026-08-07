@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mosque;
-use App\Models\MosqueAttachment;
 use App\Models\Region;
 use App\Services\AuditLogService;
 use Illuminate\Http\Request;
@@ -17,8 +16,8 @@ class MosqueController extends Controller
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('code', 'like', "%{$search}%")
-                  ->orWhere('city', 'like', "%{$search}%");
+                    ->orWhere('code', 'like', "%{$search}%")
+                    ->orWhere('city', 'like', "%{$search}%");
             });
         }
 
@@ -47,6 +46,7 @@ class MosqueController extends Controller
     public function create()
     {
         $regions = Region::all();
+
         return view('mosques.create', compact('regions'));
     }
 
@@ -65,7 +65,7 @@ class MosqueController extends Controller
             'imam_name' => 'nullable|string|max:150',
             'imam_phone' => 'nullable|string|max:20',
             'muezzin_name' => 'nullable|string|max:150',
-            'construction_year' => 'nullable|digits:4|integer|min:1900|max:' . date('Y'),
+            'construction_year' => 'nullable|digits:4|integer|min:1900|max:'.date('Y'),
             'ownership_type' => 'nullable|in:waqf,private,government',
             'status' => 'required|in:active,under_maintenance,closed',
             'notes' => 'nullable|string',
@@ -100,12 +100,14 @@ class MosqueController extends Controller
     public function show(Mosque $mosque)
     {
         $mosque->load(['region', 'creator', 'maintenanceReports', 'fieldVisits', 'attachments']);
+
         return view('mosques.show', compact('mosque'));
     }
 
     public function edit(Mosque $mosque)
     {
         $regions = Region::all();
+
         return view('mosques.edit', compact('mosque', 'regions'));
     }
 
@@ -115,7 +117,7 @@ class MosqueController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:200',
-            'code' => 'required|string|max:50|unique:mosques,code,' . $mosque->id,
+            'code' => 'required|string|max:50|unique:mosques,code,'.$mosque->id,
             'region_id' => 'required|exists:regions,id',
             'city' => 'nullable|string|max:100',
             'neighborhood' => 'nullable|string|max:100',
@@ -126,7 +128,7 @@ class MosqueController extends Controller
             'imam_name' => 'nullable|string|max:150',
             'imam_phone' => 'nullable|string|max:20',
             'muezzin_name' => 'nullable|string|max:150',
-            'construction_year' => 'nullable|digits:4|integer|min:1900|max:' . date('Y'),
+            'construction_year' => 'nullable|digits:4|integer|min:1900|max:'.date('Y'),
             'ownership_type' => 'nullable|in:waqf,private,government',
             'status' => 'required|in:active,under_maintenance,closed',
             'notes' => 'nullable|string',

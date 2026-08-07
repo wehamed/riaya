@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Expense;
-use App\Models\Project;
 use App\Models\Mosque;
+use App\Models\Project;
 use App\Services\AuditLogService;
 use Illuminate\Http\Request;
 
@@ -17,7 +17,7 @@ class ExpenseController extends Controller
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('category', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%");
             });
         }
         if ($projectId = $request->input('filter.project_id')) {
@@ -44,6 +44,7 @@ class ExpenseController extends Controller
     {
         $projects = Project::all();
         $mosques = Mosque::all();
+
         return view('expenses.create', compact('projects', 'mosques'));
     }
 

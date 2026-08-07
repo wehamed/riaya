@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Expense;
 use App\Models\Mosque;
 use App\Models\Project;
 use App\Models\User;
@@ -14,7 +15,9 @@ class ProjectSeeder extends Seeder
         $admin = User::where('email', 'admin@mosques-care.sa')->first();
         $mosques = Mosque::all();
 
-        if (!$admin || $mosques->isEmpty()) return;
+        if (! $admin || $mosques->isEmpty()) {
+            return;
+        }
 
         $projects = [
             ['title' => 'صيانة مسجد النور', 'category' => 'renovation', 'status' => 'ongoing', 'budget' => 50000, 'description' => 'صيانة شاملة للمسجد تشمل السقف والجدران والأرضيات', 'start_date' => '2026-01-15', 'end_date' => '2026-06-30'],
@@ -45,7 +48,7 @@ class ProjectSeeder extends Seeder
         ];
 
         foreach ($expenses as $i => $data) {
-            \App\Models\Expense::firstOrCreate(
+            Expense::firstOrCreate(
                 [
                     'project_id' => $projects->get($i % $projects->count())->id,
                     'mosque_id' => $mosques->get($i % $mosques->count())->id,

@@ -16,6 +16,7 @@ class Setting extends Model
     public static function getValue(string $key, $default = null)
     {
         $setting = static::where('setting_key', $key)->first();
+
         return $setting ? $setting->setting_value : $default;
     }
 

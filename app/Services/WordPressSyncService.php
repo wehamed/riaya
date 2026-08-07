@@ -55,7 +55,7 @@ class WordPressSyncService
                 'type' => $file->type,
                 'related_module' => $file->related_module,
                 'related_id' => $file->related_id,
-                'file_url' => url('files/download/' . $file->file_path),
+                'file_url' => url('files/download/'.$file->file_path),
                 'published_at' => $file->published_at?->toISOString(),
                 'approved_by' => $file->approver?->name,
                 'created_by' => $file->creator?->name,
@@ -76,7 +76,7 @@ class WordPressSyncService
                 'type' => $record->type,
                 'description' => $record->description,
                 'disclosure_date' => $record->disclosure_date?->toISOString(),
-                'file_url' => $record->file_path ? url('files/download/' . $record->file_path) : null,
+                'file_url' => $record->file_path ? url('files/download/'.$record->file_path) : null,
                 'created_by' => $record->creator?->name,
             ],
             'timestamp' => now()->toISOString(),
@@ -87,8 +87,9 @@ class WordPressSyncService
     {
         $wordpressUrl = config('services.wordpress.sync_url');
 
-        if (!$wordpressUrl) {
+        if (! $wordpressUrl) {
             Log::info('WordPress Sync skipped: sync_url not configured', ['payload' => $payload]);
+
             return;
         }
 

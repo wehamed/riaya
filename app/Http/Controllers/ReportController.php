@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\MaintenanceReport;
-use App\Models\MaintenanceReportAttachment;
 use App\Models\Mosque;
 use App\Models\User;
 use App\Services\AuditLogService;
@@ -18,7 +17,7 @@ class ReportController extends Controller
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhereHas('mosque', fn($mq) => $mq->where('name', 'like', "%{$search}%"));
+                    ->orWhereHas('mosque', fn ($mq) => $mq->where('name', 'like', "%{$search}%"));
             });
         }
         if ($category = $request->input('filter.category')) {
@@ -43,6 +42,7 @@ class ReportController extends Controller
     public function create()
     {
         $mosques = Mosque::all();
+
         return view('reports.create', compact('mosques'));
     }
 
@@ -66,7 +66,7 @@ class ReportController extends Controller
         if ($request->hasFile('attachments')) {
             foreach ($request->file('attachments') as $file) {
                 $report->attachments()->create([
-                    'file_path' => $file->store('reports/' . $report->id),
+                    'file_path' => $file->store('reports/'.$report->id),
                 ]);
             }
         }
@@ -79,6 +79,7 @@ class ReportController extends Controller
     public function show(MaintenanceReport $report)
     {
         $report->load(['mosque', 'reporter', 'assignee', 'approver', 'attachments', 'fieldVisits']);
+
         return view('reports.show', compact('report'));
     }
 
@@ -86,6 +87,7 @@ class ReportController extends Controller
     {
         $mosques = Mosque::all();
         $users = User::all();
+
         return view('reports.edit', compact('report', 'mosques', 'users'));
     }
 
@@ -108,7 +110,7 @@ class ReportController extends Controller
         if ($request->hasFile('attachments')) {
             foreach ($request->file('attachments') as $file) {
                 $report->attachments()->create([
-                    'file_path' => $file->store('reports/' . $report->id),
+                    'file_path' => $file->store('reports/'.$report->id),
                 ]);
             }
         }
