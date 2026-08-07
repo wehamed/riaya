@@ -17,3 +17,9 @@ yarn-error.log
 /test.jpg
 /test_upload.php
 /test_cookies.txt
+
+# environment
+.env
+.env.production
+.env.backup
+.env.*.local
