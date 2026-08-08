@@ -7,7 +7,6 @@ vendor
 .vscode
 .fleet
 README.md
-DEPLOYMENT.md
 DEVIATIONS.md
 Dockerfile
 .dockerignore
