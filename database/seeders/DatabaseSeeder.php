@@ -17,8 +17,6 @@ class DatabaseSeeder extends Seeder
             ProjectSeeder::class,
             MaintenanceReportSeeder::class,
             FieldVisitSeeder::class,
-            GovernanceSeeder::class,
-            FilesReportSeeder::class,
         ]);
     }
 }

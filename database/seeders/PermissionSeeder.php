@@ -17,9 +17,6 @@ class PermissionSeeder extends Seeder
             'الزيارات الميدانية' => 'visits',
             'المشاريع والمبادرات' => 'projects',
             'التكاليف والمصروفات' => 'expenses',
-            'الملفات والتقارير' => 'files',
-            'الحوكمة والإفصاح' => 'governance',
-            'الإعدادات والتحديثات' => 'settings',
             'سجل العمليات' => 'audit',
         ];
 
@@ -42,9 +39,6 @@ class PermissionSeeder extends Seeder
                 'visits' => ['view', 'create', 'edit', 'delete', 'approve', 'export'],
                 'projects' => ['view', 'create', 'edit', 'delete', 'approve', 'export'],
                 'expenses' => ['view', 'create', 'edit', 'delete', 'approve', 'export'],
-                'files' => ['view', 'create', 'edit', 'delete', 'approve', 'publish', 'export'],
-                'governance' => ['view', 'create', 'edit', 'delete', 'approve', 'publish', 'export'],
-                'settings' => ['view', 'create', 'edit'],
                 'audit' => ['view', 'export'],
             ],
             2 => [
@@ -54,9 +48,6 @@ class PermissionSeeder extends Seeder
                 'visits' => ['view', 'approve', 'export'],
                 'projects' => ['view', 'create', 'edit', 'approve', 'export'],
                 'expenses' => ['view', 'create', 'edit', 'approve', 'export'],
-                'files' => ['view', 'create', 'edit', 'approve', 'publish', 'export'],
-                'governance' => ['view', 'create', 'edit', 'approve', 'publish', 'export'],
-                'settings' => ['view', 'edit'],
                 'audit' => ['view', 'export'],
             ],
             3 => [
@@ -65,7 +56,6 @@ class PermissionSeeder extends Seeder
                 'visits' => ['view', 'create', 'edit', 'approve', 'export'],
                 'projects' => ['view'],
                 'expenses' => ['view', 'create', 'export'],
-                'files' => ['view', 'create', 'export'],
             ],
             4 => [
                 'mosques' => ['view'],
@@ -78,8 +68,6 @@ class PermissionSeeder extends Seeder
                 'visits' => ['view'],
                 'projects' => ['view'],
                 'expenses' => ['view'],
-                'files' => ['view'],
-                'governance' => ['view'],
             ],
         ];
 

@@ -101,8 +101,6 @@ return [
         'purpose' => 'الغرض',
         'expense_date' => 'تاريخ المصروف',
         'file_path' => 'الملف',
-        'setting_key' => 'مفتاح الإعداد',
-        'setting_value' => 'قيمة الإعداد',
         'old_password' => 'كلمة المرور الحالية',
     ],
 ];

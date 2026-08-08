@@ -18,11 +18,11 @@
 
 ## Architecture Overview
 
-FacilityOps-Care is a conventional Laravel MVC application with domain logic partitioned into a thin service layer, an Eloquent model layer over 16 entities, and a route map in which every state-changing endpoint is guarded by both session authentication and a per-route permission gate. The runtime is fully containerized: a single `php:8.3-fpm` image embeds Nginx and PHP-FPM behind `start.sh`, which performs database readiness polling, migrations, conditional seeding, and environment-aware config/route/view caching before serving traffic.
+FacilityOps-Care is a conventional Laravel MVC application with domain logic partitioned into a thin service layer, an Eloquent model layer over 13 entities, and a route map in which every state-changing endpoint is guarded by both session authentication and a per-route permission gate. The runtime is fully containerized: a single `php:8.3-fpm` image embeds Nginx and PHP-FPM behind `start.sh`, which performs database readiness polling, migrations, conditional seeding, and environment-aware config/route/view caching before serving traffic.
 
 - **Laravel MVC** — controllers orchestrate requests; views render an RTL Blade layout (Arabic-first) with no public storage symlink for uploads.
-- **Service layer** — `AuditLogService` records every mutation with actor, module, and old/new values; `WordPressSyncService` externalizes publication.
-- **Schema as code** — 21 migrations define the MySQL 8.0 schema; 13 seeders populate roles, permissions, regions, and gated demo data (idempotent against existing users).
+- **Service layer** — `AuditLogService` records every mutation with actor, module, and old/new values.
+- **Schema as code** — 18 migrations define the MySQL 8.0 schema; 10 seeders populate roles, permissions, regions, and gated demo data (idempotent against existing users).
 - **Containerized runtime** — Nginx reverse-proxies FastCGI to PHP-FPM inside one image; MySQL runs as a separate health-checked Compose service.
 - **Quality gates** — PHPUnit 12 suites (Feature + Unit) executed via `php artisan test`; Laravel Pint enforces style in CI.
 
@@ -34,10 +34,9 @@ FacilityOps-Care is a conventional Laravel MVC application with domain logic par
 - **Work-order lifecycle** — `MaintenanceReport` with category, priority, and a full status state machine; dedicated `reports.approve` / `reports.reject` endpoints for approver/rejecter workflow; report attachments bound to the originating mosque.
 - **Field-visit tooling** — `FieldVisit` records with purpose, notes, and before/after `VisitPhoto` attachments, optionally associated with an open maintenance report.
 - **Project & expense tracking** — `Project` linked to multiple mosques via the `project_mosques` pivot; `Expense` records scoped to mosques and projects.
-- **Governance & disclosure** — `GovernanceRecord` and `FilesReport` entities with approve/reject/publish workflows (`files.publish`, `governance.publish`) for public transparency.
-- **RBAC at the router** — 16 Eloquent models, 5 roles, 70 granular permissions enforced by the custom `CheckPermission` middleware (e.g. `mosques.view`, `reports.approve`, `files.publish`) declared inline on each route in `routes/web.php`.
+- **RBAC at the router** — 13 Eloquent models, 5 roles, 49 granular permissions enforced by the custom `CheckPermission` middleware (e.g. `mosques.view`, `reports.approve`) declared inline on each route in `routes/web.php`.
 - **Private file serving** — all uploads persist under `storage/app/private/`; the sole access path is the authenticated `files.download/{path}` route — no public symlink.
-- **Observability** — `AuditLogController` exposes a read-only log surface; settings module covers app config, update checks, and cache invalidation.
+- **Observability** — `AuditLogController` exposes a read-only log surface.
 - **Frontend build** — Blade + Tailwind CSS 4, bundled by Vite 8 via `laravel-vite-plugin`; `npm run build` emits versioned assets to `public/build`.
 
 ---
@@ -49,12 +48,12 @@ FacilityOps-Care is a conventional Laravel MVC application with domain logic par
 | Language runtime | PHP | 8.3 (`pdo_mysql`, `mbstring`, `gd`, `bcmath`, `zip`, `opcache`) |
 | Framework | Laravel | `laravel/framework` ^13.8, Eloquent ORM |
 | Frontend | Blade + Tailwind CSS | Tailwind 4, `laravel-vite-plugin` ^3.1, Vite ^8 |
-| Database | MySQL | 8.0, 21 migrations, 13 seeders |
+| Database | MySQL | 8.0, 18 migrations, 10 seeders |
 | Containers | Docker Compose | `php:8.3-fpm` + Nginx (single app image); `mysql:8.0` service with healthcheck; app exposed on `8000:80`, DB on `3307:3306` |
 | Reverse proxy | Nginx | `try_files` + FastCGI passthrough to `127.0.0.1:9000` |
 | Init/entrypoint | `start.sh` | DB readiness poll (30 attempts), `migrate --force`, seed-if-empty, env-aware config/route/view cache |
 | Auth & RBAC | Laravel auth + `CheckPermission` | Session auth middleware group; per-route permission gates |
-| Services | `app/Services` | `AuditLogService`, `WordPressSyncService` |
+| Services | `app/Services` | `AuditLogService` |
 | Testing | PHPUnit | ^12.5.12 via `php artisan test` |
 | Style | Laravel Pint | ^1.27, enforced with `--test` in CI |
 

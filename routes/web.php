@@ -4,13 +4,10 @@ use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExpenseController;
-use App\Http\Controllers\FilesReportController;
-use App\Http\Controllers\GovernanceController;
 use App\Http\Controllers\MosqueController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoleController;
-use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VisitController;
 use Illuminate\Support\Facades\Route;
@@ -72,24 +69,6 @@ Route::middleware('auth')->group(function () {
     Route::middleware('permission:expenses.create')->post('expenses', [ExpenseController::class, 'store'])->name('expenses.store');
     Route::middleware('permission:expenses.delete')->delete('expenses/{expense}', [ExpenseController::class, 'destroy'])->name('expenses.destroy');
 
-    // ── Files & Reports ──
-    Route::middleware('permission:files.view')->get('files', [FilesReportController::class, 'index'])->name('files.index');
-    Route::middleware('permission:files.create')->get('files/create', [FilesReportController::class, 'create'])->name('files.create');
-    Route::middleware('permission:files.create')->post('files', [FilesReportController::class, 'store'])->name('files.store');
-    Route::middleware('permission:files.approve')->post('files/{file}/approve', [FilesReportController::class, 'approve'])->name('files.approve');
-    Route::middleware('permission:files.approve')->post('files/{file}/reject', [FilesReportController::class, 'reject'])->name('files.reject');
-    Route::middleware('permission:files.publish')->post('files/{file}/publish', [FilesReportController::class, 'publish'])->name('files.publish');
-
-    // ── Governance ──
-    Route::middleware('permission:governance.view')->get('governance', [GovernanceController::class, 'index'])->name('governance.index');
-    Route::middleware('permission:governance.create')->get('governance/create', [GovernanceController::class, 'create'])->name('governance.create');
-    Route::middleware('permission:governance.create')->post('governance', [GovernanceController::class, 'store'])->name('governance.store');
-    Route::middleware('permission:governance.view')->get('governance/{record}', [GovernanceController::class, 'show'])->name('governance.show');
-    Route::middleware('permission:governance.edit')->get('governance/{record}/edit', [GovernanceController::class, 'edit'])->name('governance.edit');
-    Route::middleware('permission:governance.edit')->put('governance/{record}', [GovernanceController::class, 'update'])->name('governance.update');
-    Route::middleware('permission:governance.delete')->delete('governance/{record}', [GovernanceController::class, 'destroy'])->name('governance.destroy');
-    Route::middleware('permission:governance.publish')->post('governance/{record}/publish', [GovernanceController::class, 'publish'])->name('governance.publish');
-
     // ── Users & Roles ──
     Route::middleware('permission:users.view')->get('users', [UserController::class, 'index'])->name('users.index');
     Route::middleware('permission:users.view')->get('users/{user}', [UserController::class, 'show'])->name('users.show');
@@ -102,12 +81,6 @@ Route::middleware('auth')->group(function () {
 
     // ── Audit Log ──
     Route::middleware('permission:audit.view')->get('audit-logs', [AuditLogController::class, 'index'])->name('audit.index');
-
-    // ── Settings ──
-    Route::middleware('permission:settings.view')->get('settings', [SettingController::class, 'index'])->name('settings.index');
-    Route::middleware('permission:settings.edit')->put('settings', [SettingController::class, 'update'])->name('settings.update');
-    Route::middleware('permission:settings.edit')->post('settings/check-updates', [SettingController::class, 'checkUpdates'])->name('settings.checkUpdates');
-    Route::middleware('permission:settings.edit')->post('settings/clear-cache', [SettingController::class, 'clearCache'])->name('settings.clearCache');
 
     // ── Auth-protected file serving (private storage) ──
     Route::get('files/download/{path}', function ($path) {
