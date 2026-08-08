@@ -17,17 +17,30 @@ jobs:
         with:
           php-version: '8.3'
           tools: composer
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
 
       - name: Copy environment
         run: cp .env.example .env
 
-      - name: Install dependencies
+      - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Generate application key
         run: php artisan key:generate
 
-      - name: Run lint
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Run lint (Pint)
         run: vendor/bin/pint --test
 
       - name: Run tests
