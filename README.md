@@ -52,6 +52,7 @@ flowchart LR
 ## Tech Stack Badges
 
 [![CI](https://github.com/wehamed/facilityops-care/actions/workflows/ci.yml/badge.svg)](https://github.com/wehamed/facilityops-care/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/wehamed/facilityops-care?style=flat-square)](https://github.com/wehamed/facilityops-care/releases)
 [![PHP](https://img.shields.io/badge/PHP-8.3-8892BF?logo=php&logoColor=white&style=flat-square)](composer.json)
 [![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white&style=flat-square)](composer.json)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white&style=flat-square)](docker-compose.yml)
