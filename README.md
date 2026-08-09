@@ -2,6 +2,51 @@
 
 > *A multi-tenant maintenance SaaS for non-profit facilities, engineered as a Laravel 13 application that unifies the work-order lifecycle — report, assign, approve, resolve — with a persistent asset registry, field-observation tooling, and complete audit trails over a containerized MySQL runtime.*
 
+## At a Glance
+
+| | |
+| --- | --- |
+| Domain | Non-profit facilities maintenance |
+| Architecture | Laravel MVC with a service layer — containerized Nginx + PHP-FPM |
+| Backend | PHP 8.3 · Laravel 13 · Eloquent ORM |
+| Frontend | Blade + Tailwind CSS 4 · Arabic-first RTL · Vite |
+| Database | MySQL 8.0 — 18 migrations, 10 seeders |
+| RBAC | 5 roles · 49 permissions · per-route `CheckPermission` middleware |
+| Security | Session auth, private file storage (no public symlink), full audit trails |
+| Quality | PHPUnit 12 (Feature + Unit) · Laravel Pint in CI |
+
+## What It Solves
+
+- Non-profit facility operators report, assign, approve and resolve maintenance work orders against a persistent asset registry.
+- Field teams record observations and before/after photos tied to the asset and to an open maintenance report.
+- Leadership tracks projects and expenses scoped to facilities, and reviews a read-only audit log of every mutation.
+- Every state change is recorded by `AuditLogService` with actor, module, and before/after values.
+- A containerized runtime (single app image + MySQL) makes deployment reproducible with a migration-and-seed entrypoint.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Client[Browser - RTL Blade UI] --> Nginx[Nginx]
+    Nginx -->|FastCGI| FPM[PHP-FPM Laravel]
+    FPM --> Routes[Routes + CheckPermission RBAC gates]
+    Routes --> Controllers[Controllers]
+    Controllers --> Services[AuditLogService]
+    Controllers --> Models[Eloquent - 13 entities]
+    Models --> DB[(MySQL 8.0)]
+    Start[start.sh migrate + seed + cache] --> DB
+    Files[storage/app/private uploads] -->|files.download route only| Controllers
+    CI[GitHub Actions] -. PHPUnit + Pint .-> FPM
+```
+
+## Engineering Highlights
+
+- **Private file handling** — all uploads live under `storage/app/private/` and are served only through the authenticated `files.download/{path}` route; no public symlink.
+- **RBAC at the router** — 49 granular permissions (7 modules × 7 actions) enforced inline on each route in `routes/web.php`.
+- **Complete audit trails** — `AuditLogService` records actor, module, and before/after values for every mutation.
+- **Schema as code** — 18 migrations and 10 idempotent seeders define the whole data model.
+- **Production entrypoint** — `start.sh` polls DB readiness, runs migrations, seeds when empty, and caches config/routes/views.
+
 ---
 
 ## Tech Stack Badges
