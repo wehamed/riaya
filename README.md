@@ -1,4 +1,10 @@
-# FacilityOps-Care
+# Riaya | ?????
+
+![ Riaya ? Bin Faraj](docs/brand/social-preview.png)
+
+[Project overview on Bin Faraj](https://binfaraj.tashgil.com/en/initiatives/riaya/) ? Former repository name: `facilityops-care`.
+
+**Evidence note:** This README describes the source repository; it is not independent production acceptance or proof of live customer outcomes.
 
 > *A multi-tenant maintenance SaaS for non-profit facilities, engineered as a Laravel 13 application that unifies the work-order lifecycle — report, assign, approve, resolve — with a persistent asset registry, field-observation tooling, and complete audit trails over a containerized MySQL runtime.*
 
@@ -51,8 +57,8 @@ flowchart LR
 
 ## Tech Stack Badges
 
-[![CI](https://github.com/wehamed/facilityops-care/actions/workflows/ci.yml/badge.svg)](https://github.com/wehamed/facilityops-care/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/wehamed/facilityops-care?style=flat-square)](https://github.com/wehamed/facilityops-care/releases)
+[![CI](https://github.com/wehamed/riaya/actions/workflows/ci.yml/badge.svg)](https://github.com/wehamed/riaya/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/wehamed/riaya?style=flat-square)](https://github.com/wehamed/riaya/releases)
 [![PHP](https://img.shields.io/badge/PHP-8.3-8892BF?logo=php&logoColor=white&style=flat-square)](composer.json)
 [![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white&style=flat-square)](composer.json)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white&style=flat-square)](docker-compose.yml)
