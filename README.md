@@ -1,6 +1,6 @@
-# Riaya | ?????
+# Riaya | رعاية
 
-![ Riaya ? Bin Faraj](docs/brand/social-preview.png)
+![Riaya | Bin Faraj](docs/brand/social-preview.png)
 
 [Project overview on Bin Faraj](https://binfaraj.tashgil.com/en/initiatives/riaya/) ? Former repository name: `facilityops-care`.
 
